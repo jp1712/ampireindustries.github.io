@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2074 1452" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">Ampire Industries</title>
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a88a4a"/>
+      <stop offset=".52" stop-color="#eeda96"/>
+      <stop offset="1" stop-color="#a88a4a"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#gold)" d="M1037 0 2074 424v273h-48v59h48v305l-1037 391L0 1061V756h48v-59H0V424z"/>
+  <path fill="#5e1123" d="M1037 48 2026 455v573l-989 370-989-370V455z"/>
+  <g fill="none" stroke="url(#gold)" stroke-width="18">
+    <path d="m508 502 298 226-298 226-298-226z"/>
+    <path d="m508 559 225 169-225 169-225-169z"/>
+  </g>
+  <path fill="url(#gold)" d="m508 612 146 116-146 116-146-116z"/>
+  <g fill="url(#gold)" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+    <text x="1340" y="707" font-size="202" font-weight="500" textLength="992" lengthAdjust="spacingAndGlyphs">AMPIRE</text>
+    <text x="1340" y="865" font-size="140" font-weight="600" textLength="992" lengthAdjust="spacingAndGlyphs">INDUSTRIES</text>
+  </g>
+  <path fill="url(#gold)" d="M841 942h966v-32l45 40-45 40v-32H841z"/>
+</svg>

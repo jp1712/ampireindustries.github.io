@@ -162,6 +162,16 @@ test('mobile navigation opens and follows the homepage services link', async ({ 
   await expect(page.locator('body')).toHaveClass(/mobile-nav-active/);
   await expect(page.locator('.mobile-nav-toggle')).toHaveAttribute('aria-expanded', 'true');
   await expect(page.locator('.mobile-nav-toggle')).toHaveAttribute('aria-label', 'Close navigation');
+  const menuCoversViewport = await page.locator('#navmenu').evaluate(element => {
+    const bounds = element.getBoundingClientRect();
+    return bounds.left <= 0 && bounds.top <= 0 &&
+      bounds.right >= window.innerWidth && bounds.bottom >= window.innerHeight;
+  });
+  expect(menuCoversViewport).toBe(true);
+  const menuPanelHeight = await page.locator('#navmenu > ul').evaluate(element =>
+    element.getBoundingClientRect().height,
+  );
+  expect(menuPanelHeight).toBeLessThan(844 * 0.6);
   await expect(page.locator('#navmenu a[href="#services"]')).toBeVisible();
   await page.locator('#navmenu a[href="#services"]').click();
   await expect(page.locator('body')).not.toHaveClass(/mobile-nav-active/);
@@ -178,6 +188,29 @@ test('mobile navigation from secondary pages returns to a homepage section', asy
   await page.locator('#navmenu a[href="index.html#portfolio"]').click();
   await expect(page).toHaveURL(/\/index\.html#portfolio$/);
   await expect(page.locator('body')).not.toHaveClass(/mobile-nav-active/);
+});
+
+test('mobile navigation closes when tapping outside its panel', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/index.html', { waitUntil: 'load' });
+
+  await page.locator('.mobile-nav-toggle').click();
+  await expect(page.locator('body')).toHaveClass(/mobile-nav-active/);
+  await page.locator('#navmenu').click({ position: { x: 8, y: 400 } });
+  await expect(page.locator('body')).not.toHaveClass(/mobile-nav-active/);
+  await expect(page.locator('.mobile-nav-toggle')).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('Escape closes mobile navigation and returns focus to its toggle', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/index.html', { waitUntil: 'load' });
+
+  await page.locator('.mobile-nav-toggle').click();
+  await expect(page.locator('body')).toHaveClass(/mobile-nav-active/);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('body')).not.toHaveClass(/mobile-nav-active/);
+  await expect(page.locator('.mobile-nav-toggle')).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.locator('.mobile-nav-toggle')).toBeFocused();
 });
 
 test('product detail opens a populated quote request modal', async ({ page }) => {

@@ -28,6 +28,7 @@
    * Mobile nav toggle
    */
   const mobileNavToggleBtn = document.querySelector('.mobile-nav-toggle');
+   const mobileNavMenu = document.querySelector('#navmenu > ul');
 
   function mobileNavToogle() {
     const isOpen = document.querySelector('body').classList.toggle('mobile-nav-active');
@@ -37,6 +38,23 @@
     mobileNavToggleBtn.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
   }
   mobileNavToggleBtn.addEventListener('click', mobileNavToogle);
+
+  document.addEventListener('click', event => {
+    if (!document.body.classList.contains('mobile-nav-active') ||
+        mobileNavMenu.contains(event.target) ||
+        mobileNavToggleBtn.contains(event.target)) {
+      return;
+    }
+
+    mobileNavToogle();
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !document.body.classList.contains('mobile-nav-active')) return;
+
+    mobileNavToogle();
+    mobileNavToggleBtn.focus();
+  });
 
   /**
    * Hide mobile nav on same-page/hash links

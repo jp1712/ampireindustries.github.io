@@ -125,6 +125,12 @@ body.mobile-nav-active #header.header {
   backdrop-filter: blur(16px);
 }
 
+body.mobile-nav-active #header.header {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: none;
+}
+
 #header .logo {
   width: clamp(152px, 13vw, 190px);
   height: 70px;
@@ -139,7 +145,7 @@ body.mobile-nav-active #header.header {
 
 #header .logo img,
 #header .logo .site-logo {
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
   filter: none;
 }
